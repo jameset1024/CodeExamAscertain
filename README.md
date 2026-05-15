@@ -71,6 +71,7 @@ make logs
 | `make seed`          | Seed the database (default: 30 patients)                                                  |
 | `make seed COUNT=50` | Seed the database with a custom number of rows                                            |
 | `make logs`          | Tail logs for the frontend and backend containers                                         |
+| `make stop`          | Stop all containers                                                                     |
 
 > **Note:** The containers must be running before running `make migrate` or `make seed` individually.
 

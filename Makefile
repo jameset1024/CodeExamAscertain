@@ -3,6 +3,9 @@ COUNT ?= 30
 start:
 	docker compose --env-file backend/.env up --build -d
 
+stop:
+	docker compose down
+
 migrate:
 	docker compose exec backend alembic upgrade head
 
