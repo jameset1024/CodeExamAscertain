@@ -1,0 +1,48 @@
+services:
+  frontend:
+    image: healthcare/frontend:latest
+    container_name: healthcare-frontend
+    build:
+      context: .
+      dockerfile: dev/FrontendDockerfile
+    ports:
+      - '5173:5173'
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    image: healthcare/backend:latest
+    container_name: healthcare-backend
+    build:
+      context: .
+      dockerfile: dev/BackendDockerfile
+    env_file:
+      - backend/.env
+    ports:
+      - '${APP_PORT:-8000}:8000'
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  db:
+    image: postgres:12.2-alpine
+    container_name: healthcare-db
+    ports:
+      - "11543:5432"
+    volumes:
+      - ./backend/.data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
