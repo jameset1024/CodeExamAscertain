@@ -34,3 +34,5 @@ class PatientUpdateDto(BaseModel):
     state: str|None = None
     last_visit: date|None = None
     zip_code: str|None = None
+    conditions: str | None = None
+    allergies: str | None = None
